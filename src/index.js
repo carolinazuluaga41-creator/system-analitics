@@ -3,6 +3,7 @@ import * as logger from "./modules/logger.js";
 import * as monitor from "./modules/monitor.js";
 import { startCLI } from "./modules/cli.js";
 
+
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
@@ -18,7 +19,7 @@ function menu() {
   console.log("3. Herramienta CLI");
   console.log("4. Salir\n");
 
-  rl.question("👉 Selecciona una opción: ", (opcion) => {
+  rl.question(" Selecciona una opción: ", (opcion) => {
     switch (opcion) {
       case "1":
         ejecutarLogger();
@@ -30,11 +31,11 @@ function menu() {
         ejecutarCLI();
         break;
       case "4":
-        console.log("\n👋 ¡Hasta luego!");
+        console.log("\n ¡Hasta luego!");
         rl.close();
         break;
       default:
-        console.log("\n❌ Opción inválida");
+        console.log("\n Opción inválida");
         volverAlMenu();
     }
   });
@@ -42,9 +43,9 @@ function menu() {
 
 function ejecutarLogger() {
   logger.startSystem();
-  logger.timerStart("⏱️ ProcesoPrincipal");
+  logger.timerStart(" ProcesoPrincipal");
 
-  // Simulación de accesos
+  
   logger.logAccess("Carlos");
   logger.logAccess("Ana");
   logger.logAccess("Carlos");
@@ -52,20 +53,20 @@ function ejecutarLogger() {
   logger.warn("Capacidad de usuarios alcanzando el límite");
   logger.error("No se pudo conectar a la base de datos");
 
-  // Mostrar tabla de usuarios
+  
   const usuarios = [
     { nombre: "Carlos", rol: "Admin" },
     { nombre: "Ana", rol: "User" },
   ];
   logger.table(usuarios);
 
-  logger.timerEnd("⏱️ ProcesoPrincipal");
+  logger.timerEnd("⏱ ProcesoPrincipal");
   volverAlMenu();
 }
 
 function ejecutarMonitor() {
   monitor.startMonitor(3000);
-  rl.question("\n⏹️ Presiona ENTER para detener el monitor...", () => {
+  rl.question("\n⏹ Presiona ENTER para detener el monitor...", () => {
     monitor.stopMonitor();
     volverAlMenu();
   });
@@ -73,7 +74,7 @@ function ejecutarMonitor() {
 
 function ejecutarCLI() {
   startCLI({ logger, monitor }, rl, () => {
-    volverAlMenu(); // vuelve al menú cuando el usuario escriba "salir"
+    volverAlMenu();
   });
 }
 
@@ -83,5 +84,5 @@ function volverAlMenu() {
   });
 }
 
-// Inicia el menú principal
+
 menu();

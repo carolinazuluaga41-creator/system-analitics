@@ -9,19 +9,19 @@ export function endSystem() {
 }
 
 export function logAccess(user) {
-  console.count(chalk.blue(`👤 Acceso de usuario ${user}`));
+  console.count(chalk.blue(` Acceso de usuario ${user}`));
 }
 
 export function warn(msg) {
-  console.warn(chalk.yellow(`⚠️  ${msg}`));
+  console.warn(chalk.yellow(` ${msg}`));
 }
 
 export function error(msg) {
-  console.error(chalk.red.bold(`❌ ${msg}`));
+  console.error(chalk.red.bold(` ${msg}`));
 }
 
 export function table(data) {
-  console.log(chalk.cyan('\n📋 Lista de usuarios conectados:'));
+  console.log(chalk.cyan('\n Lista de usuarios conectados:'));
   console.table(data);
 }
 

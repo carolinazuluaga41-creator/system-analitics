@@ -5,7 +5,7 @@ let intervalId = null;
 
 function snapshot() {
   console.clear();
-  console.log(chalk.magenta('🖥️  Monitor de Sistema'));
+  console.log(chalk.magenta('  Monitor de Sistema'));
   console.log('==============================');
   console.log(`Sistema: ${os.platform()} (${os.arch()})`);
   console.log(`CPU: ${os.cpus()[0].model}`);
@@ -27,6 +27,6 @@ export function stopMonitor() {
   if (intervalId) {
     clearInterval(intervalId);
     intervalId = null;
-    console.log(chalk.green('✅ Monitor detenido.'));
+    console.log(chalk.green(' Monitor detenido.'));
   }
 }

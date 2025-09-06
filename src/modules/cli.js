@@ -22,12 +22,12 @@ export function startCLI({ logger, monitor }, rl, callback) {
         break;
       case "salir":
         console.log(chalk.yellow("🚪 Saliendo de la CLI..."));
-        return callback(); // 👈 vuelve al menú
+        return callback(); 
       default:
-        console.log(chalk.red("❌ Comando no reconocido."));
+        console.log(chalk.red(" Comando no reconocido."));
     }
 
-    // vuelve a preguntar
+    
     startCLI({ logger, monitor }, rl, callback);
   });
 }
